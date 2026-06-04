@@ -403,9 +403,9 @@ The hibernate automated process now can ask:
 
 > *Can I hibernate safely now?* 🤔
 
-If I am watching something, the answer is "NO". ❌
-If I am manage some files between devices, the answer is "NO". ❌
-If someway I am doing something I often do, the answer will be "NO". ❌
+If I am watching something, the answer is "NO". ❌ <br>
+If I am manage some files between devices, the answer is "NO". ❌ <br>
+If someway I am doing something I often do, the answer will be "NO". ❌ <br>
 If I am doing nothing at the device, then "You can hibernate". ✅
 
 To monitor more closely about the processes, I switched the `echo` command through the script by `logger -t auto-hibernate`.
