@@ -2,6 +2,21 @@
 
 The first version of `linux-auto-hibernate` was really useful, but some happenings changed the way that my devices should work, so the automation had to be frozen.
 
+| Table of Contents | 
+| -- |
+| ▶ [My Homelab](#my-homelab) |
+| ▶ [Wayland as the display server](#wayland-as-the-display-server) |
+| &emsp;▷ [Switching <i>xprintidle</i> for <i>idletime</i>](#switching-xprintidle-for-idletime) |
+| &emsp;▷ [Switching <i>xdotool</i> for <i>>dotool</i>](#switching-xdotool-for-dotool) |
+| ▶ [New services in the Homelab, new watchers](#new-services-in-the-homelab-new-watchers) |
+| &emsp;▷ [Apache Guacamole](#apache-guacamole) |
+| &emsp;▷ [Jellyfin](#jellyfin) |
+| ▶ [Final Adjustments](#final-adjustments) |
+| &emsp;▷ [Run after defined time of the day](#run-after-defined-time-of-the-day) |
+| &emsp;▷ [Turn on in the morning](#turn-on-in-the-morning) |
+| &emsp;▷ [Lock Screen in Wayland](#lock-screen-in-wayland) |
+| ▶ [Conclusion](#conclusion) |
+
 ## My Homelab
 
 The PC which `linux-auto-hibernate` was created for had needed to provide my [personal blog](https://techxperience.blog/) because I couldn`t afford a cloud plataform or a VPS to host it, then the computer were working through each day and set off at the end of night.
@@ -54,10 +69,11 @@ echo "mousemove 1 1" | dotool
 
 The new services that were added to my Homelab has become between the most used services.
 
-1. **Apache Guacamole**:
+1. **Apache Guacamole**:<br>
 &emsp;This open source service replaced Anydesk in my Homelab, allowing me to get remote access from any to any device into my network (and also from outside). Through a browser, I can open the `web-application` client and access my devices remotely.
 <br>
-2. **Jellyfin**:
+
+2. **Jellyfin**:<br>
 &emsp;This service has become my standard multimedia entertainment, and not just one, but two instances were defined at home, one with my private library and other to provide a library to my parents.
 
 ### Apache Guacamole
@@ -82,13 +98,15 @@ With the credential file, I was able to create the `has_guacamole_sessions` func
 
 The file `guac-check.sh` might return two types of responses:
 
-* *<u>Return</u> `0`*:
+* *<u>Return</u> `0`*:<br>
 &emsp;Checks if there are any active session, which will prevent `auto-hibernate` run.
 <br>
-* *<u>Return</u> `2`*:
+
+* *<u>Return</u> `2`*:<br>
 &emsp;A fail-safe verification, for both authentication and query fails errors.
 <br>
-* *<u>Return</u> `1`*:
+
+* *<u>Return</u> `1`*:<br>
 &emsp; `auto-hibernate` will run only if this return happens, making sure that there are no active session
 
 ### Jellyfin
@@ -171,9 +189,9 @@ With this, the PC can stay in hibernation throughout the night until turns on in
 
 As I was exploring the PC BIOS, I found the functionality to wake up the machine at a defined time. The machine needs to be plugged to this functionality works.
 
-Then, first I defined to 07:00 AM to trigger the machine on, but the clock of the BIOS doesn't keep the time saved, reseting after a restart. The clock of the BIOS is defined as UTC, while our timezone is GTM -03.
+Then, first I defined to 07:00 AM to trigger the machine on, but the clock of the BIOS doesn't keep the time saved, reseting after a restart. The clock of the BIOS is defined as UTC, while our timezone is GMT -03.
 
-The first time, the machine woke up at 04:00 AM, then I needed to adjust the trigger to run 10:00 UTC in the BIOS, to be triggered 07:00 GTM -03 in our timezone.
+The first time, the machine woke up at 04:00 AM, then I needed to adjust the trigger to run 10:00 UTC in the BIOS, to be triggered 07:00 GMT -03 in our timezone.
 
 The next triggers run as expected.
 
@@ -183,7 +201,7 @@ Finally, there was the difficulty to allow remote access during the screen is lo
 
 But as I am running in my homelab, it's ok my lock screen has permission for remote access.
 
-Therefore I found the GNOME extension called **`Allow Locked Remote Desktop`**, developed by **`Jonathan Kamens`** at his GitHub repo [<u>`https://github.com/jikamens/allow-locked-remote-desktop/?utm_source=chatgpt.com`</u>](https://github.com/jikamens/allow-locked-remote-desktop/?utm_source=chatgpt.com).
+Therefore I found the GNOME extension called **`Allow Locked Remote Desktop`**, developed by **`Jonathan Kamens`** at his GitHub repo [<u>`https://github.com/jikamens/allow-locked-remote-desktop/`</u>](https://github.com/jikamens/allow-locked-remote-desktop/).
 
 By installing this extension and activating it asap, now I can reach the lock screen through remote access like `Apache Guacamole`.
 
@@ -195,4 +213,4 @@ I hope we'll be able to reach this goal for our next bills.
 
 But I also mention that cases as virtual machines weren't covered yet, but these case are not forgotten.
 
-Soon I return with news. Thanks!
+Soon I'll hope to return with news. Thanks!

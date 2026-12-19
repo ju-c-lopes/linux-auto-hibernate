@@ -26,6 +26,8 @@ Thinking to save energy, and money, automate idle time to hibernate those device
 | &emsp;▷  [The Most Challenging Case](#the-most-challenging-case-️) |
 | ▶ [Conclusion](#conclusion-) |
 
+> **OBS:** There are new updates that can be read at [Update.md file](./UPDATE.md)
+
 ## Why Hibernation? 🐻‍❄️
 * **Power Off**: By turning off our devices, it’s cost nothing of energy, but, when returning, we need to open all our work environment til it’s ready.
 * **Sleep mode**: It would save some energy, but keeps devices on, because all state is saved in a volatile storage (RAM), if energy falls, all work is gone.
@@ -54,6 +56,8 @@ sudo apt install xprintidle -y
 Executing it will return the idle time in milliseconds.
 
 In the script, I checked the time over 30 minutes, the same as 1800000 milliseconds, then when the time is over 30 minutes, hibernation is triggered.
+
+> **Update:** Idletime now have an alternative for Wayland, read here ⇾ [Switching <i>xprintidle</i> for <i>idletime</i>](./UPDATE.md#switching-xprintidle-for-idletime)
 
 ### Script as a service 🛠️
 The script needs to run as a service to keep reading the idle time running as a timer. To do that, it was needed to create the service, as following:
@@ -170,7 +174,9 @@ It will return the time the service will run again, if there are other active ti
 
 ### Wayland and Hibernation Issues ⚠️
 Although Wayland has been the breakthrough of the display server, it still don't work well along hibernation.
- 
+
+> **Update:** Now it's also working with Wayland, see the update ⇾ [Wayland as the display server](./UPDATE.md#wayland-as-the-display-server)
+
 By resuming from hibernation, the system was stuck with a black screen, which I needed to force turn off, then turn on again.
 
 That occurrence happened in the lock screen that was defined as Wayland, while the rest of the system is working with X11 interface.
@@ -226,6 +232,8 @@ Thinking to solve this, I needed to simulate any action to restart `xprintidle` 
 ```bash
 sudo apt install xdotool -y
 ```
+
+> **Update:** A similar tool to work with Wayland, see here ⇾ [Switching <i>xdotool</i> for <i>dotool</i>](./UPDATE.md#switching-xdotool-for-dotool)
 
 To do this tool work, I needed to simulate any action as soon as the hibernation has resumed, and it needed to be scheduled when hibernation was about to happen.
 
@@ -427,6 +435,8 @@ If I am watching something, the answer is "NO". ❌ <br>
 If I am manage some files between devices, the answer is "NO". ❌ <br>
 If someway I am doing something I often do, the answer will be "NO". ❌ <br>
 If I am doing nothing at the device, then "You can hibernate". ✅
+
+> _And now there are more cases tha the answer is "NO" ❌. See the new cases here ⇾ [New services in the Homelab, new watchers](./UPDATE.md#new-services-in-the-homelab-new-watchers)
 
 To monitor more closely about the processes, I switched the `echo` command through the script by `logger -t auto-hibernate`.
 
