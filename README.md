@@ -436,7 +436,7 @@ If I am manage some files between devices, the answer is "NO". ❌ <br>
 If someway I am doing something I often do, the answer will be "NO". ❌ <br>
 If I am doing nothing at the device, then "You can hibernate". ✅
 
-> _And now there are more cases tha the answer is "NO" ❌. See the new cases here ⇾ [New services in the Homelab, new watchers](./UPDATE.md#new-services-in-the-homelab-new-watchers)
+> _And now there are more cases that the answer is "NO" ❌. See the new cases here ⇾ [New services in the Homelab, new watchers](./UPDATE.md#new-services-in-the-homelab-new-watchers)_
 
 To monitor more closely about the processes, I switched the `echo` command through the script by `logger -t auto-hibernate`.
 
