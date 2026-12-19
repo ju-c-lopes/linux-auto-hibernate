@@ -6,6 +6,26 @@ _Linux Auto-Hibernation to keep the current session and save energy._
 
 Thinking to save energy, and money, automate idle time to hibernate those devices, could be a reasonable solution for savings and keep our context working ready.
 
+| Table of Contents | 
+| -- |
+| ▶ [Why Hibernation?](#why-hibernation-%E2%80%8D%EF%B8%8F) |
+| ▶ [What was needed to Hibernate work?](#what-was-needed-to-hibernate-work-%EF%B8%8F) |
+| &emsp;▷ [Swap partition](#swap-partition-) |
+| &emsp;▷ [Measure the idle time](#measure-the-idle-time-️) |
+| &emsp;▷ [Script as a service](#script-as-a-service-️) |
+| &emsp;▷ [Refer swap inside grub file](#refer-swap-inside-grub-file-) |
+| &emsp;▷ [Why timer instead service?](#why-timer-instead-service-️) |
+| ▶ [Faced Challenges](#faced-challenges-) |
+| &emsp;▷ [Wayland and Hibernation Issues](#wayland-and-hibernation-issues-️) |
+| &emsp;▷ [Unauthourized Access When Away](#unauthourized-access-when-away-) |
+| &emsp;▷ [Short Time to Log In after resume](#short-time-to-log-in-after-resume-️) |
+| &emsp;▷ [What The Solution Wasn't Covering so far](#what-the-solution-wasnt-covering-so-far) |
+| &emsp;&emsp;⟞ [Long multimedia in the Browser](#long-multimedia-in-the-browser-) |
+| &emsp;&emsp;⟞ [Managing files through local network with Samba](#managing-files-through-local-network-with-samba-) |
+| &emsp;&emsp;⟞ [SSH activity](#ssh-activity-) |
+| &emsp;▷  [The Most Challenging Case](#the-most-challenging-case-️) |
+| ▶ [Conclusion](#conclusion-) |
+
 ## Why Hibernation? 🐻‍❄️
 * **Power Off**: By turning off our devices, it’s cost nothing of energy, but, when returning, we need to open all our work environment til it’s ready.
 * **Sleep mode**: It would save some energy, but keeps devices on, because all state is saved in a volatile storage (RAM), if energy falls, all work is gone.
@@ -241,7 +261,7 @@ fi
 
 When the system is resumed from hibernation, even I am away from the device when the timer happens, the idle time had been reset, and the system will last enough time to hibernate again.
 
-### What The Solution Wasn't Covering
+### What The Solution Wasn't Covering so far
 
 The solution already was great, working as planned, it was a wonderful achievement.
 

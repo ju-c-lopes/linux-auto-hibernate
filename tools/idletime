@@ -1,0 +1,3 @@
+#!/bin/bash
+
+gdbus call --session --dest org.gnome.Mutter.IdleMonitor --object-path /org/gnome/Mutter/IdleMonitor/Core --method org.gnome.Mutter.IdleMonitor.GetIdletime | grep -oP 'uint64 \K\d+'
